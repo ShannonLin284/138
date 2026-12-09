@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>138</title>
+<meta name="claude:search" content="138 is a loud, maximalist, cheese-themed home for a collection of homemade web games. A giant hand-drawn pink 1 3 8 sits on a cheese-yellow poster covered in doodles of goldfish crackers, cheese, pickles, a python snake and a java coffee cup. Pressing Start fades the 1 and 8, bounces the 3 at you, and runs a 3-2-1 countdown with fireworks, raining goldfish and a water splash before opening the games hub with slots for 138 cheesy games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Gochi+Hand&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: obnoxious, joyful, shouting; a sticker-bombed fridge door of a poster
+   IDEA: a hand-drawn sketchbook page that got cheese melted all over it
+   PICTURE: the giant pink bubble 1 3 8 filled with holey cheese, wobbling like a living doodle
+   COLOUR and TYPE: cheese yellow ground, hot pink lines, goldfish orange, pickle green; Chewy bubbles, Gochi Hand scribbles
+   LAYOUT: full-bleed poster with marquees top and bottom; hub is a sticker wall of game cards and 138 numbered cheese tiles */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#2b0b22);--ink:light-dark(#3a0a2a,#ffe9f5);--pink:#e6399b;--hot:#ff2d8a;--cheese:#ffd23f;--rind:#f0a800;--fish:#ff8c1a;--pickle:#6db33f;--water:#1e88e5;--card:light-dark(#fff7d6,#3d1232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px dashed var(--hot);outline-offset:4px}
+.hand{font-family:"Gochi Hand",cursive}
+/* holey background */
+.holes{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(circle at 20% 30%,light-dark(#f3bc1d,#3a1030) 0 22px,transparent 23px),
+ radial-gradient(circle at 75% 70%,light-dark(#f3bc1d,#3a1030) 0 14px,transparent 15px),
+ radial-gradient(circle at 60% 15%,light-dark(#f3bc1d,#3a1030) 0 8px,transparent 9px),
+ radial-gradient(circle at 35% 85%,light-dark(#f3bc1d,#3a1030) 0 11px,transparent 12px),var(--bg);background-size:260px 260px}
+.rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;translate:-50% -50%;z-index:-1;opacity:.55;
+ background:repeating-conic-gradient(from 0deg,light-dark(#ffe58a,#4a1640) 0 9deg,transparent 9deg 18deg);animation:spin 40s linear infinite;pointer-events:none}
+@keyframes spin{to{rotate:360deg}}
+/* marquee */
+.mq{overflow:hidden;background:var(--pink);color:#fff8c9;font:28px/1 Chewy,cursive;white-space:nowrap;border-block:4px solid #3a0a2a;padding:8px 0;position:relative;z-index:3}
+.mq.b{background:var(--pickle);color:#fff;rotate:-1deg;margin:0 -10px}
+.mq span{display:inline-block;padding-inline-start:100%;animation:mq 22s linear infinite}
+.mq.b span{animation-duration:30s;animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* home */
+#home{position:relative;overflow:hidden;min-height:calc(100vh - 100px);display:flex;flex-direction:column;align-items:center;padding:18px max(4vw,12px) 40px}
+.top{width:100%;max-width:1240px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:22px}
+.top b{font:34px Chewy,cursive;color:var(--pink);-webkit-text-stroke:1px #3a0a2a}
+.stage{position:relative;width:100%;max-width:1240px;display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,110px)}
+.big{margin:0;font:clamp(150px,33vw,470px)/.9 Chewy,cursive;display:flex;gap:.02em;letter-spacing:-.02em;filter:url(#wob)}
+.big span{display:inline-block;color:transparent;-webkit-text-stroke:.035em var(--pink);
+ background:radial-gradient(circle at 30% 35%,var(--rind) 0 9px,transparent 10px),radial-gradient(circle at 72% 64%,var(--rind) 0 14px,transparent 15px),radial-gradient(circle at 50% 90%,var(--rind) 0 6px,transparent 7px),#fff3a8;background-size:90px 90px;-webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(.035em .035em 0 var(--hot)) drop-shadow(.02em .02em 0 #3a0a2a);transition:opacity .9s,transform .9s,filter .9s;animation:bob 2.4s ease-in-out infinite}
+.big span:nth-child(2){animation-delay:-.8s}.big span:nth-child(3){animation-delay:-1.6s}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
+.dood{position:absolute;display:flex;align-items:center;gap:4px;color:var(--pink);font:clamp(20px,2.6vw,34px)/1 "Gochi Hand",cursive;z-index:2;animation:wig 3s ease-in-out infinite}
+.dood svg{width:clamp(56px,9vw,120px);height:auto;overflow:visible}
+@keyframes wig{50%{rotate:6deg;translate:0 -6px}}
+.d-fish{left:8%;top:2%}.d-py{right:4%;top:0;animation-delay:-1s}.d-java{right:0;top:22%;animation-delay:-2s}
+.d-pick{left:0;bottom:0;animation-delay:-.5s}.d-chz{right:10%;bottom:0;animation-delay:-1.5s}
+.sprinkle{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sprinkle svg{position:absolute;opacity:.5}
+#start{position:relative;z-index:4;font:clamp(40px,7vw,76px)/1 Chewy,cursive;color:#fff;background:var(--hot);border:6px solid #3a0a2a;border-radius:999px;padding:18px 56px 22px;box-shadow:10px 10px 0 #3a0a2a;animation:pulse 1s ease-in-out infinite;text-shadow:3px 3px 0 #3a0a2a;min-height:44px}
+#start:hover{background:var(--fish)}#start:active{translate:6px 6px;box-shadow:4px 4px 0 #3a0a2a}
+@keyframes pulse{50%{scale:1.08;rotate:-2deg}}
+.under{font-size:clamp(20px,2.6vw,30px);margin:18px 0 0;text-align:center;rotate:-1.5deg;max-width:30ch}
+.sticker{position:absolute;font:22px/1.1 Chewy,cursive;background:var(--fish);color:#fff;border:3px solid #3a0a2a;border-radius:50%;width:110px;height:110px;display:grid;place-items:center;text-align:center;rotate:14deg;box-shadow:5px 5px 0 #3a0a2a;z-index:3;padding:10px}
+.st1{left:3%;top:42%}.st2{right:3%;top:58%;background:var(--pickle);rotate:-12deg}
+/* launch: 1 and 8 leave, 3 screams */
+.launch .big span:nth-child(1){opacity:0;transform:translateX(-60%) rotate(-40deg) scale(.4);filter:blur(12px)}
+.launch .big span:nth-child(3){opacity:0;transform:translateX(60%) rotate(40deg) scale(.4);filter:blur(12px)}
+.launch .big span:nth-child(2){animation:yell 1.9s cubic-bezier(.3,1.6,.5,1) forwards;z-index:9;position:relative}
+@keyframes yell{0%{transform:scale(1)}18%{transform:scale(1.9) rotate(-12deg)}30%{transform:scale(1.3) rotate(10deg)}45%{transform:scale(2.6) rotate(-8deg) translateY(-6%)}58%{transform:scale(1.9) rotate(14deg)}72%{transform:scale(3.4) rotate(-6deg)}86%{transform:scale(2.8) rotate(8deg)}100%{transform:scale(6);opacity:0}}
+.launch .dood,.launch .sticker,.launch #start,.launch .under{transition:opacity .5s,transform .6s;opacity:0;transform:scale(.3) rotate(30deg)}
+.shake{animation:shake .12s linear infinite}
+@keyframes shake{25%{transform:translate(6px,-4px)}50%{transform:translate(-5px,5px)}75%{transform:translate(4px,6px)}}
+/* countdown overlay */
+#ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;transition:background .3s}
+#ov[hidden]{display:none}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+#num{position:relative;font:min(70vh,80vw)/1 Chewy,cursive;color:#fff3a8;-webkit-text-stroke:.03em var(--pink);filter:drop-shadow(.03em .03em 0 #3a0a2a);z-index:2}
+#num.pop{animation:popn 1.6s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes popn{0%{transform:scale(0) rotate(-40deg)}25%{transform:scale(1.25) rotate(8deg)}40%{transform:scale(.92) rotate(-4deg)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+#shout{position:absolute;bottom:8vh;left:0;right:0;text-align:center;font:clamp(28px,6vw,70px)/1 Chewy,cursive;color:#fff;-webkit-text-stroke:2px #3a0a2a;z-index:3;rotate:-3deg;padding:0 12px}
+.wave{position:absolute;left:-10%;right:-10%;bottom:-100%;height:120%;background:radial-gradient(ellipse at 50% 0,#9fd8ff 0 30%,transparent 31%) 0 0/160px 60px repeat-x,linear-gradient(#56b4ff,#0d5fb8 60%);z-index:4;border-radius:50% 50% 0 0/60px 60px 0 0;transition:bottom .55s cubic-bezier(.3,1.4,.5,1)}
+.wave.up{bottom:-5%}
+/* hub */
+#hub{position:relative;padding:28px max(4vw,14px) 60px;max-width:1300px;margin:0 auto}
+#hub[hidden],#home[hidden]{display:none}
+.hubtop{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.hubtop h2{margin:0;font:clamp(44px,8vw,96px)/.95 Chewy,cursive;color:var(--pink);-webkit-text-stroke:2px #3a0a2a;text-shadow:6px 6px 0 #3a0a2a;rotate:-2deg;text-wrap:balance}
+.hubtop p{margin:10px 0 0;font-size:24px;max-width:36ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.pill{font:24px/1 Chewy,cursive;background:#fff;color:#3a0a2a;border:4px solid #3a0a2a;border-radius:999px;padding:12px 22px;box-shadow:5px 5px 0 #3a0a2a;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.pill:hover{background:var(--fish);color:#fff}
+.meter{margin:22px 0 30px;border:4px solid #3a0a2a;border-radius:999px;background:#fff;height:34px;overflow:hidden;position:relative;box-shadow:5px 5px 0 #3a0a2a}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--hot) 0 16px,var(--pink) 16px 32px);width:2.2%}
+.meter b{position:absolute;inset:0;display:grid;place-items:center;font:20px Chewy,cursive;color:#3a0a2a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;margin-bottom:46px}
+.card{background:var(--card);border:5px solid #3a0a2a;border-radius:26px;padding:18px 20px 22px;box-shadow:10px 10px 0 var(--pink);position:relative;display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.card:nth-child(1){rotate:-1.5deg}.card:nth-child(2){rotate:1.2deg}.card:nth-child(3){rotate:-.6deg}
+.card:hover{transform:translateY(-6px) rotate(1deg)}
+.card .no{position:absolute;top:-22px;right:18px;font:26px Chewy,cursive;background:var(--fish);color:#fff;border:4px solid #3a0a2a;border-radius:50%;width:62px;height:62px;display:grid;place-items:center;rotate:12deg}
+.card h3{margin:0;font:40px/1 Chewy,cursive;color:var(--hot)}
+.card p{margin:0;font-size:17px}
+.card .art{background:#fff3a8;border:3px solid #3a0a2a;border-radius:16px;height:170px;display:grid;place-items:center;overflow:hidden}
+.card .art svg{width:100%;height:100%}
+.tag{align-self:start;font:20px "Gochi Hand",cursive;background:var(--pickle);color:#fff;border-radius:8px;padding:2px 10px;rotate:-2deg}
+.card .pill{align-self:start;margin-top:auto}
+.pill[aria-disabled=true]{background:#eee;color:#777;cursor:not-allowed}
+.vault h3{font:34px Chewy,cursive;margin:0 0 14px;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+.tile{aspect-ratio:1;border:3px solid #3a0a2a;border-radius:14px 14px 14px 40%;background:
+ radial-gradient(circle at 70% 30%,var(--rind) 0 5px,transparent 6px),radial-gradient(circle at 30% 70%,var(--rind) 0 8px,transparent 9px),var(--cheese);
+ font:22px Chewy,cursive;color:#3a0a2a;display:grid;place-items:center;box-shadow:3px 3px 0 #3a0a2a;padding:0}
+.tile:nth-child(3n){rotate:3deg}.tile:nth-child(4n){rotate:-4deg}
+.tile:hover{background-color:var(--fish);color:#fff}
+.tile.wig{animation:nope .4s}
+@keyframes nope{25%{translate:-6px}50%{translate:6px}75%{translate:-4px}}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 140px;background:#3a0a2a;color:#fff3a8;font:22px "Gochi Hand",cursive;padding:12px 22px;border-radius:16px;transition:translate .3s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{translate:-50% 0}
+#snd{position:fixed;right:12px;bottom:12px;z-index:40;width:48px;height:48px;border-radius:50%;border:3px solid #3a0a2a;background:#fff;font:15px Chewy,cursive;color:#3a0a2a}
+@media(max-width:600px){.d-java{top:30%}.sticker{width:84px;height:84px;font-size:17px}.st1{top:auto;bottom:-6px;left:auto;right:30%}.st2{display:none}.d-py{top:4%}#start{padding:14px 34px 18px}.big span{-webkit-text-stroke-width:.045em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}.rays{animation:none}}
+</style>
+</head>
+<body>
+<div class="holes"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="wob"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <symbol id="s-fish" viewBox="0 0 100 60"><path d="M22 30C36 6 72 6 86 30C72 54 36 54 22 30Z" fill="#ff8c1a" stroke="#e6399b" stroke-width="4" stroke-linejoin="round"/><path d="M24 30L4 12L10 30L4 48Z" fill="#ff8c1a" stroke="#e6399b" stroke-width="4" stroke-linejoin="round"/><circle cx="70" cy="25" r="4" fill="#3a0a2a"/><path d="M72 37q5 4 9 0" fill="none" stroke="#3a0a2a" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="s-chz" viewBox="0 0 100 80"><path d="M8 34L58 8L94 30L94 66L8 74Z" fill="#ffd23f" stroke="#e6399b" stroke-width="4" stroke-linejoin="round"/><path d="M8 34L94 30" stroke="#e6399b" stroke-width="4"/><circle cx="30" cy="52" r="7" fill="#f0a800"/><circle cx="62" cy="58" r="5" fill="#f0a800"/><circle cx="80" cy="44" r="4" fill="#f0a800"/><circle cx="52" cy="22" r="4" fill="#f0a800"/></symbol>
+  <symbol id="s-pick" viewBox="0 0 70 100"><path d="M30 8C8 28 8 78 36 92C58 100 66 82 52 68C40 56 42 32 54 18C62 8 44-2 30 8Z" fill="#6db33f" stroke="#e6399b" stroke-width="4"/><g fill="#2f6b1a"><circle cx="24" cy="40" r="2.5"/><circle cx="20" cy="58" r="2.5"/><circle cx="32" cy="74" r="2.5"/><circle cx="40" cy="20" r="2.5"/><circle cx="44" cy="84" r="2.5"/></g></symbol>
+  <symbol id="s-py" viewBox="0 0 130 60"><path d="M6 44C26 14 42 62 64 36S100 10 116 28" fill="none" stroke="#e6399b" stroke-width="17" stroke-linecap="round"/><path d="M6 44C26 14 42 62 64 36S100 10 116 28" fill="none" stroke="#3b77d8" stroke-width="10" stroke-linecap="round"/><path d="M30 34l4 6M50 44l4-6M78 26l3 6" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="26" r="9" fill="#ffd23f" stroke="#e6399b" stroke-width="3"/><circle cx="121" cy="23" r="2" fill="#3a0a2a"/><path d="M126 28l7 2l-3 3m3-3l2 4" stroke="#e6399b" stroke-width="2" fill="none"/></symbol>
+  <symbol id="s-java" viewBox="0 0 90 100"><path d="M14 40H64L60 90H18Z" fill="#fff" stroke="#e6399b" stroke-width="4" stroke-linejoin="round"/><path d="M16 48H62" stroke="#a0522d" stroke-width="8"/><path d="M64 50C82 50 82 76 61 76" fill="none" stroke="#e6399b" stroke-width="5"/><path d="M28 32c-6-8 6-12 0-22M42 32c-6-8 6-12 0-22M56 32c-6-8 6-12 0-22" fill="none" stroke="#e6399b" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="s-star" viewBox="0 0 40 40"><path d="M20 2l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fff" stroke="#e6399b" stroke-width="2.5"/></symbol>
+  <symbol id="s-arrow" viewBox="0 0 60 30"><path d="M4 24C18 4 40 2 54 16M54 16l-12 0M54 16l-2-12" fill="none" stroke="#e6399b" stroke-width="3" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
+<div class="mq" aria-hidden="true"><span>🧀 138 · CHEESE CHEESE CHEESE · GOLDFISH · PICKLES · PYTHON · JAVA · 138 GAMES OF PURE CHEESE · SAY CHEESE · 138 · CHEESE CHEESE CHEESE · GOLDFISH · PICKLES ·</span></div>
+
+<main id="home">
+ <div class="rays"></div>
+ <div class="sprinkle" id="sprinkle"></div>
+ <div class="top"><b>138</b><span class="hand">a cheese-powered games club · 3 of 138 cooking</span></div>
+ <div class="stage">
+  <h1 class="big" aria-label="138"><span>1</span><span>3</span><span>8</span></h1>
+  <div class="dood d-fish"><svg viewBox="0 0 100 60"><use href="#s-fish"/></svg><span>goldfish</span></div>
+  <div class="dood d-py"><svg viewBox="0 0 130 60"><use href="#s-py"/></svg><span>python</span></div>
+  <div class="dood d-java"><span>java</span><svg viewBox="0 0 90 100"><use href="#s-java"/></svg></div>
+  <div class="dood d-pick"><svg viewBox="0 0 70 100"><use href="#s-pick"/></svg><svg viewBox="0 0 60 30" style="width:46px"><use href="#s-arrow"/></svg><span>pickles</span></div>
+  <div class="dood d-chz"><svg viewBox="0 0 100 80"><use href="#s-chz"/></svg><span>cheese!!</span></div>
+  <div class="sticker st1">100% real cheese</div>
+  <div class="sticker st2">now with pickles</div>
+ </div>
+ <button id="start" type="button">START!!!</button>
+ <p class="under hand">press it. it's going to be loud. there will be fish.</p>
+</main>
+
+<section id="hub" hidden aria-labelledby="hubh">
+ <div class="hubtop">
+  <div><h2 id="hubh">The 138 Games of Cheese</h2><p class="hand">One hundred and thirty-eight games. All cheese. Three on the stove so far.</p></div>
+  <div class="btns"><button class="pill" type="button" id="again">Do the countdown again</button><button class="pill" type="button" id="homeb">Home</button></div>
+ </div>
+ <div class="meter" role="img" aria-label="3 of 138 game slots claimed"><i></i><b>3 / 138 games claimed</b></div>
+ <div class="cards" id="cards"></div>
+ <div class="vault"><h3>The cheese vault: games 4 to 138</h3><div class="tiles" id="tiles"></div></div>
+</section>
+
+<div class="mq b" aria-hidden="true"><span>🥒 GOLDFISH RAIN WARNING · BRING A CRACKER · PICKLE APPROVED · 1 · 3 · 8 · ALL HAIL CHEESE · GOUDA LUCK · BRIE YOURSELF · CHEDDAR DAYS AHEAD ·</span></div>
+
+<div id="ov" hidden aria-live="assertive"><canvas id="fx"></canvas><div id="num"></div><div id="shout"></div><div class="wave" id="wave"></div></div>
+<div id="toast" role="status"></div>
+<button id="snd" type="button" aria-pressed="true" aria-label="Sound on">🔊</button>
+
+<script>
+{
+// Paste the Cheese Quiz link here when you have it, e.g. 'https://example.com/cheese-quiz'
+const QUIZ_URL = '';
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pal = ['#ff2d8a','#ffd23f','#ff8c1a','#6db33f','#3b77d8','#ffffff','#e6399b'];
+
+/* living sketch: re-seed the wobble filter */
+const turb = $('#turb');
+if (!reduce) { let sd = 1; setInterval(() => turb.setAttribute('seed', (sd = sd % 4 + 1)), 140); }
+
+/* sprinkle little doodles over the poster */
+const kinds = ['fish','chz','pick','star','star','fish','chz'];
+$('#sprinkle').innerHTML = Array.from({length: 26}, (_, i) => {
+ const k = kinds[i % kinds.length], s = 24 + Math.random() * 34;
+ return `<svg viewBox="0 0 100 80" style="left:${Math.random()*96}%;top:${Math.random()*94}%;width:${s}px;height:${s}px;rotate:${Math.random()*360|0}deg"><use href="#s-${k}"/></svg>`;
+}).join('');
+
+/* sound, made on the spot */
+let ac = null, sound = true;
+const ctx = () => { if (!sound) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { ac = null; } return ac; };
+function tone(type, f1, f2, dur, vol = .2, delay = 0) {
+ const a = ctx(); if (!a) return; const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+ o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+ g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur);
+}
+function noise(dur, freq, vol = .3, delay = 0, sweep = 0) {
+ const a = ctx(); if (!a) return; const t = a.currentTime + delay, n = a.sampleRate * dur | 0, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+ for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+ const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'lowpass';
+ f.frequency.setValueAtTime(freq, t); if (sweep) f.frequency.exponentialRampToValueAtTime(sweep, t + dur);
+ g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(f).connect(g).connect(a.destination); s.start(t);
+}
+$('#snd').addEventListener('click', e => { sound = !sound; e.currentTarget.textContent = sound ? '🔊' : '🔇'; e.currentTarget.setAttribute('aria-pressed', sound); e.currentTarget.setAttribute('aria-label', sound ? 'Sound on' : 'Sound off'); });
+
+/* particles */
+const cv = $('#fx'), g = cv.getContext('2d'); let P = [], raf = 0, W = 0, H = 0;
+function size() { const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); }
+addEventListener('resize', size); size();
+function fishAt(p) {
+ g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.scale(p.s / 50, p.s / 50);
+ g.fillStyle = '#ff8c1a'; g.strokeStyle = '#c2185b'; g.lineWidth = 3;
+ g.beginPath(); g.ellipse(8, 0, 30, 17, 0, 0, 7); g.fill(); g.stroke();
+ g.beginPath(); g.moveTo(-18, 0); g.lineTo(-36, -16); g.lineTo(-32, 0); g.lineTo(-36, 16); g.closePath(); g.fill(); g.stroke();
+ g.fillStyle = '#3a0a2a'; g.beginPath(); g.arc(24, -5, 3.5, 0, 7); g.fill();
+ g.beginPath(); g.arc(28, 4, 4, .2, 2.4); g.stroke(); g.restore();
+}
+function loop() {
+ g.clearRect(0, 0, W, H);
+ P = P.filter(p => p.life-- > 0 && p.y < H + 120);
+ for (const p of P) {
+  p.vy += p.gr; p.vx *= p.dr; p.vy *= p.dr; p.x += p.vx; p.y += p.vy; p.r += p.vr || 0;
+  if (p.t === 'fish') fishAt(p);
+  else { g.globalAlpha = Math.min(1, p.life / 30); g.fillStyle = p.c; g.beginPath();
+   if (p.t === 'drop') g.ellipse(p.x, p.y, p.s * .6, p.s, Math.atan2(p.vy, p.vx) + 1.57, 0, 7); else g.arc(p.x, p.y, p.s, 0, 7);
+   g.fill(); g.globalAlpha = 1; }
+ }
+ raf = P.length ? requestAnimationFrame(loop) : 0;
+}
+const go = () => { if (!raf) raf = requestAnimationFrame(loop); };
+function burst() {
+ const x = W * (.15 + Math.random() * .7), y = H * (.12 + Math.random() * .45), c = pal[Math.random() * pal.length | 0], n = reduce ? 20 : 90;
+ for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 2 + Math.random() * 7;
+  P.push({t: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, gr: .06, dr: .975, s: 2 + Math.random() * 3, c: Math.random() < .3 ? '#fff' : c, life: 50 + Math.random() * 40}); }
+ noise(.6, 2500, .35, 0, 200); go();
+}
+function fishRain() {
+ const n = reduce ? 15 : 90;
+ for (let i = 0; i < n; i++) P.push({t: 'fish', x: Math.random() * W, y: -60 - Math.random() * H * 1.2, vx: (Math.random() - .5) * 2, vy: 3 + Math.random() * 5, gr: .12, dr: 1, s: 30 + Math.random() * 50, r: Math.random() * 6, vr: (Math.random() - .5) * .15, life: 400});
+ for (let i = 0; i < 10; i++) tone('square', 900 + Math.random() * 600, 300, .12, .07, i * .11);
+ go();
+}
+function splash() {
+ const n = reduce ? 40 : 260;
+ for (let i = 0; i < n; i++) { const a = -1.57 + (Math.random() - .5) * 2.4, v = 8 + Math.random() * 16;
+  P.push({t: 'drop', x: W / 2 + (Math.random() - .5) * W * .5, y: H + 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v, gr: .45, dr: .99, s: 4 + Math.random() * 9, c: Math.random() < .3 ? '#e6f6ff' : '#4fb0ff', life: 200}); }
+ noise(1.3, 4000, .5, 0, 300); $('#wave').classList.add('up'); go();
+}
+
+/* the big sequence */
+let running = false; const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 700) : ms));
+const ov = $('#ov'), num = $('#num'), shout = $('#shout');
+async function step(n, bg, text, fx) {
+ ov.style.background = bg; num.textContent = n; shout.textContent = text;
+ num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
+ tone('sawtooth', 120, 60, .5, .25); fx();
+}
+async function launch() {
+ if (running) return; running = true; scrollTo(0, 0);
+ if (!document.getElementById('home').hidden) {
+  document.body.classList.add('launch');
+  tone('sine', 200, 900, .25, .3); tone('sine', 900, 150, .3, .3, .25); tone('sine', 150, 1100, .3, .3, .55); tone('triangle', 1100, 80, .9, .3, .9);
+  if (!reduce) $('#home').classList.add('shake');
+  await wait(1900);
+  $('#home').classList.remove('shake');
+ }
+ ov.hidden = false; P = [];
+ await step(3, '#1b0630', 'THREE!!! KABOOM!!!', () => { burst(); [300, 600, 850, 1100, 1300].forEach(d => setTimeout(burst, reduce ? 0 : d)); });
+ await wait(1700);
+ await step(2, '#ff7ac1', 'TWO!!! IT IS RAINING GOLDFISH!!!', fishRain);
+ await wait(1700);
+ await step(1, '#bfe6ff', 'ONE!!! SPLASH!!!!!', splash);
+ if (!reduce) document.body.classList.add('shake');
+ await wait(1500);
+ document.body.classList.remove('shake', 'launch'); $('#wave').classList.remove('up');
+ ov.hidden = true; P = []; running = false;
+ location.hash = 'games'; route();
+ tone('square', 523, 523, .12, .12); tone('square', 659, 659, .12, .12, .12); tone('square', 784, 784, .12, .12, .24); tone('square', 1047, 1047, .4, .12, .36);
+}
+$('#start').addEventListener('click', launch);
+$('#again').addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search); route(); launch(); });
+$('#homeb').addEventListener('click', () => { history.pushState(null, '', location.pathname + location.search); route(); scrollTo(0, 0); });
+
+/* hub content */
+const games = [
+ {n: 1, name: 'Cheddar Breaker', tag: 'in the oven', desc: 'Bounce a wheel of cheese around a maze of blocks. Smash only the blocks that match your colour, roll over paint tiles to change colour, and never touch the mouldy ones.',
+  art: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#fff3a8"/>${[0,1,2,3,4,5,6,7].map(i => [0,1,2].map(j => `<rect x="${14+i*35}" y="${14+j*26}" width="30" height="21" rx="5" fill="${['#ff2d8a','#6db33f','#3b77d8','#ff8c1a'][(i+j)%4]}" stroke="#3a0a2a" stroke-width="3"/>`).join('')).join('')}<rect x="120" y="128" width="30" height="21" rx="5" fill="#7a8f3a" stroke="#3a0a2a" stroke-width="3"/><text x="135" y="144" font-size="14" text-anchor="middle">☠</text><circle cx="210" cy="118" r="16" fill="#ffd23f" stroke="#e6399b" stroke-width="4"/><circle cx="205" cy="114" r="3" fill="#f0a800"/><circle cx="215" cy="122" r="4" fill="#f0a800"/><path d="M196 104l-30-26" stroke="#e6399b" stroke-width="3" stroke-dasharray="5 5"/></svg>`},
+ {n: 2, name: 'Curdle', tag: 'in the oven', desc: 'Guess the secret five-letter cheese word in six tries. Tiles go cheddar for the right letter in the right spot and pickle for right letter, wrong spot.',
+  art: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#fff3a8"/>${[['B','R','I','E','S'],['G','O','U','D','A']].map((w,j) => w.map((l,i) => `<rect x="${28+i*50}" y="${22+j*66}" width="44" height="54" rx="8" fill="${j ? '#ffd23f' : ['#6db33f','#ccc','#ccc','#6db33f','#ccc'][i]}" stroke="#3a0a2a" stroke-width="3"/><text x="${50+i*50}" y="${61+j*66}" font-family="Chewy,cursive" font-size="32" text-anchor="middle" fill="#3a0a2a">${l}</text>`).join('')).join('')}</svg>`},
+ {n: 3, name: 'The Cheese Quiz', tag: 'the original', desc: 'The one that started it all. Which cheese are you, really? Find out in our classic quiz.', quiz: true,
+  art: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#fff3a8"/><use href="#s-chz" x="70" y="20" width="160" height="130"/><text x="150" y="112" font-family="Chewy,cursive" font-size="70" text-anchor="middle" fill="#e6399b" stroke="#3a0a2a" stroke-width="2">?</text><use href="#s-star" x="22" y="20" width="34" height="34"/><use href="#s-star" x="240" y="110" width="28" height="28"/></svg>`}
+];
+const safeUrl = /^https?:\/\//i.test(QUIZ_URL) ? QUIZ_URL.replace(/"/g, '%22') : '';
+$('#cards').innerHTML = games.map(x => `<article class="card"><span class="no">#${x.n}</span><div class="art">${x.art}</div><span class="tag">${x.tag}</span><h3>${x.name}</h3><p>${x.desc}</p>${
+ x.quiz ? (safeUrl ? `<a class="pill" href="${safeUrl}" target="_blank" rel="noopener">Take the quiz</a>` : `<span class="pill" aria-disabled="true">Link coming soon</span>`)
+        : `<button class="pill soon" type="button" data-n="${x.n}">Coming soon</button>`}</article>`).join('');
+$('#tiles').innerHTML = Array.from({length: 135}, (_, i) => `<button class="tile" type="button" data-n="${i + 4}" aria-label="Game ${i + 4}, not made yet">${i + 4}</button>`).join('');
+
+const toast = $('#toast'); let tt;
+const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2200); };
+const quips = ['still aging in the cave', 'needs more cheese', 'the pickles are thinking about it', 'a goldfish ate the code', 'not melted yet', 'brie patient'];
+document.addEventListener('click', e => {
+ const t = e.target.closest('.tile, .soon'); if (!t) return;
+ const n = t.dataset.n; t.classList.remove('wig'); void t.offsetWidth; t.classList.add('wig');
+ tone('square', 300, 120, .15, .1); say(`Game #${n}: ${quips[n % quips.length]}`);
+});
+
+/* routing: #games opens the hub */
+function route() {
+ const hub = location.hash === '#games';
+ $('#hub').hidden = !hub; $('#home').hidden = hub;
+}
+addEventListener('hashchange', route); addEventListener('popstate', route); route();
+}
+</script>
+</body>
+</html>
