@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>138</title>
+<meta name="claude:search" content="138 is a loud, cheese-themed home for a collection of homemade web games, with a giant hand-drawn pink 1 3 8 on a cheese-yellow poster of goldfish, pickle, python and java doodles. Start runs a 3-2-1 countdown with fireworks and raining goldfish into the games hub. Players can make a profile to save their progress. Its playable game, Whey Off, is a daily cheese perception puzzle: judge a wedge's angle, count Swiss holes, cut an exact share, remember a cheese colour and hold the press for a set time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Gochi+Hand&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+</head>
+<body>
+<div class="holes"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="wob"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <symbol id="s-fish" viewBox="0 0 100 60"><path d="M22 30C36 6 72 6 86 30C72 54 36 54 22 30Z" fill="#ff8c1a" stroke="#e6399b" stroke-width="4" stroke-linejoin="round"/><path d="M24 30L4 12L10 30L4 48Z" fill="#ff8c1a" stroke="#e6399b" stroke-width="4" stroke-linejoin="round"/><circle cx="70" cy="25" r="4" fill="#3a0a2a"/><path d="M72 37q5 4 9 0" fill="none" stroke="#3a0a2a" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="s-chz" viewBox="0 0 100 80"><path d="M8 34L58 8L94 30L94 66L8 74Z" fill="#ffd23f" stroke="#e6399b" stroke-width="4" stroke-linejoin="round"/><path d="M8 34L94 30" stroke="#e6399b" stroke-width="4"/><circle cx="30" cy="52" r="7" fill="#f0a800"/><circle cx="62" cy="58" r="5" fill="#f0a800"/><circle cx="80" cy="44" r="4" fill="#f0a800"/><circle cx="52" cy="22" r="4" fill="#f0a800"/></symbol>
+  <symbol id="s-pick" viewBox="0 0 70 100"><path d="M30 8C8 28 8 78 36 92C58 100 66 82 52 68C40 56 42 32 54 18C62 8 44-2 30 8Z" fill="#6db33f" stroke="#3a0a2a" stroke-width="5"/><g fill="#2f6b1a"><circle cx="24" cy="40" r="3"/><circle cx="20" cy="58" r="3"/><circle cx="32" cy="74" r="3"/><circle cx="40" cy="20" r="3"/><circle cx="44" cy="84" r="3"/></g></symbol>
+  <symbol id="s-py" viewBox="0 0 130 60"><path d="M6 44C26 14 42 62 64 36S100 10 116 28" fill="none" stroke="#e6399b" stroke-width="17" stroke-linecap="round"/><path d="M6 44C26 14 42 62 64 36S100 10 116 28" fill="none" stroke="#3b77d8" stroke-width="10" stroke-linecap="round"/><path d="M30 34l4 6M50 44l4-6M78 26l3 6" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="26" r="9" fill="#ffd23f" stroke="#e6399b" stroke-width="3"/><circle cx="121" cy="23" r="2" fill="#3a0a2a"/><path d="M126 28l7 2l-3 3m3-3l2 4" stroke="#e6399b" stroke-width="2" fill="none"/></symbol>
+  <symbol id="s-java" viewBox="0 0 90 100"><path d="M14 40H64L60 90H18Z" fill="#fff" stroke="#e6399b" stroke-width="4" stroke-linejoin="round"/><path d="M16 48H62" stroke="#a0522d" stroke-width="8"/><path d="M64 50C82 50 82 76 61 76" fill="none" stroke="#e6399b" stroke-width="5"/><path d="M28 32c-6-8 6-12 0-22M42 32c-6-8 6-12 0-22M56 32c-6-8 6-12 0-22" fill="none" stroke="#e6399b" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="s-star" viewBox="0 0 40 40"><path d="M20 2l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fff" stroke="#e6399b" stroke-width="2.5"/></symbol>
+  <symbol id="s-arrow" viewBox="0 0 60 30"><path d="M4 24C18 4 40 2 54 16M54 16l-12 0M54 16l-2-12" fill="none" stroke="#e6399b" stroke-width="3" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
+<header class="bar">
+ <div class="wrap">
+  <a class="logo" href="#home">138</a>
+  <nav aria-label="Main"><a href="#home" data-v="home">Home</a><a href="#games" data-v="hub">Games</a><a href="#whey-off" data-v="play">Whey Off</a><a href="#profile" data-v="profile" id="me-link">Profile</a></nav>
+  <button id="snd" type="button" aria-pressed="true" aria-label="Sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+ </div>
+</header>
+
+<main id="home">
+ <div class="rays"></div>
+ <div class="sprinkle" id="sprinkle"></div>
+ <div class="stage">
+  <h1 class="big" aria-label="138"><span>1</span><span>3</span><span>8</span></h1>
+  <div class="dood d-fish"><svg viewBox="0 0 100 60"><use href="#s-fish"/></svg><span>goldfish</span></div>
+  <div class="dood d-py"><svg viewBox="0 0 130 60"><use href="#s-py"/></svg><span>python</span></div>
+  <div class="dood d-java"><span>java</span><svg viewBox="0 0 90 100"><use href="#s-java"/></svg></div>
+  <div class="dood d-pick"><svg viewBox="0 0 70 100"><use href="#s-pick"/></svg><svg viewBox="0 0 60 30" style="width:46px"><use href="#s-arrow"/></svg><span>pickles</span></div>
+  <div class="dood d-chz"><svg viewBox="0 0 100 80"><use href="#s-chz"/></svg><span>cheese!!</span></div>
+  <div class="sticker">100% real cheese</div>
+ </div>
+ <button id="start" type="button">START!!!</button>
+ <p class="under hand">a cheese-powered games club, 4 of 138 cooking. press it. there will be fish.</p>
+</main>
+
+<section id="hub" class="view" hidden aria-labelledby="hubh">
+ <div class="wrap">
+  <div class="head">
+   <div><h2 id="hubh">The 138 Games of Cheese</h2><p class="hand">One hundred and thirty-eight games. All cheese. Four on the stove so far.</p></div>
+   <div class="btns"><button class="btn" type="button" id="again">Do the countdown again</button></div>
+  </div>
+  <div class="meter" role="img" aria-label="4 of 138 game slots claimed"><i></i><b>4 / 138 games claimed</b></div>
+  <div class="cards" id="cards"></div>
+  <details class="vault"><summary>The cheese vault: games 5 to 138</summary><div class="tiles" id="tiles"></div></details>
+ </div>
+</section>
+
+<section id="play" class="view" hidden aria-labelledby="playh">
+ <div class="wrap">
+  <div class="head">
+   <div><h2 id="playh">Whey Off</h2><p class="hand" id="gsub">Five cheesy eyeball tests. How whey off are you?</p></div>
+   <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="board">
+   <div class="gstage" id="gstage"></div>
+   <div class="gpanel" aria-live="polite">
+    <p class="rlab" id="rnum"></p>
+    <h3 id="rask"></h3>
+    <p id="rhint"></p>
+    <div class="ctl" id="rctl"></div>
+    <div class="acts" id="acts">
+     <button class="btn hot" type="button" id="lock">Lock it in</button>
+     <button class="btn" type="button" id="pickle" aria-pressed="false"><svg viewBox="0 0 70 100" aria-hidden="true"><use href="#s-pick"/></svg><span>Pickle it</span></button>
+    </div>
+    <div class="res" id="rres"></div>
+   </div>
+  </div>
+  <p class="rules">One pickle a day: press Pickle it before you lock in a round. Score 70 or more on that round and it counts double; score less and it counts zero. Everyone gets the same five cheeses each day.</p>
+ </div>
+</section>
+
+<section id="profile" class="view" hidden aria-labelledby="profh">
+ <div class="wrap">
+  <div class="head">
+   <div><h2 id="profh">Your cheese profile</h2><p class="hand" id="profsub"></p></div>
+  </div>
+  <div id="profbody"></div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><span>🧀 138 · CHEESE CHEESE CHEESE · GOLDFISH RAIN WARNING · BRING A CRACKER · PICKLE APPROVED · GOUDA LUCK · BRIE YOURSELF · HOW WHEY OFF ARE YOU · CHEDDAR DAYS AHEAD ·</span></div>
+
+<div id="ov" hidden aria-live="assertive"><canvas id="fx"></canvas><div id="num"></div><div id="shout"></div><div class="wave" id="wave"></div></div>
+<div id="toast" role="status"></div>
+</body>
+</html>
